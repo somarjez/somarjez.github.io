@@ -22,7 +22,7 @@ describe('Certifications', () => {
     expect(screen.getAllByRole('button', { name: /credential details/i })).toHaveLength(12)
     expect(screen.getByText('JavaScript Essentials 1')).toBeInTheDocument()
     expect(screen.getByText('HTML Essentials')).toBeInTheDocument()
-    expect(screen.getByText('Java Software Engineering I')).toBeInTheDocument()
+    expect(screen.getByText('Meralco IDOL Hackathon 2026: First Runner-Up')).toBeInTheDocument()
     expect(screen.queryByText('4-hour Webinar on Data Privacy Awareness')).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: /next/i }))
     expect(screen.getByText('4-hour Webinar on Data Privacy Awareness')).toBeInTheDocument()

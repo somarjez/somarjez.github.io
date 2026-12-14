@@ -124,7 +124,7 @@ describe('site config', () => {
   })
 
   it('uses URL-safe local certificate and preview paths that exist', () => {
-    expect(site.certifications).toHaveLength(18)
+    expect(site.certifications).toHaveLength(19)
     for (const credential of site.certifications) {
       for (const field of ['certificate', 'certificatePreview']) {
         expect(credential[field]).toMatch(/^\/credentials\/[a-z0-9/-]+\.(pdf|png|jpg|webp)$/)
@@ -138,6 +138,19 @@ describe('site config', () => {
 
   it('uses evidence-grounded metadata for newly supplied credentials', () => {
     expect(site.certifications).toEqual(expect.arrayContaining([
+      expect.objectContaining({
+        title: 'Hack4AProgress 2026: Top 3 Finalist',
+        issuer: 'DOST CALABARZON',
+        certificate: '/credentials/certificates/dost-calabarzon-certificate-of-recognition.pdf',
+        certificatePreview: '/credentials/previews/dost-calabarzon-recognition.webp',
+      }),
+      expect.objectContaining({
+        title: 'Meralco IDOL Hackathon 2026: First Runner-Up',
+        issuer: 'Meralco and Meralco Power Academy',
+        issued: 'Nov 13, 2026',
+        certificate: '/credentials/certificates/idol-hackathon-winners-certificate.pdf',
+        certificatePreview: '/credentials/previews/idol-hackathon-winner.webp',
+      }),
       expect.objectContaining({
         title: '1st UMAK International Research Congress 2026: Certificate of Participation',
         issuer: 'University of Makati',
