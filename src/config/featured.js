@@ -68,6 +68,23 @@ export const featured = [
   },
   {
     repo: null,
+    slug: 'kapitwatt',
+    title: 'KapitWatt',
+    category: 'Web',
+    icon: 'fa-bolt',
+    images: [
+      '/project-images/kapitwatt-admin.png',
+      '/project-images/kapitwatt-mobile.png',
+      '/project-images/kapitwatt-mobile2.png',
+    ],
+    description:
+      'A residential demand-response platform for Meralco that lets households commit to cutting electricity load during peak alerts, verifies their savings through smart-meter data or meter photos, and rewards verified reductions through a real-time operator dashboard.',
+    tech: ['TypeScript', 'React Native', 'Hono', 'Neon Postgres'],
+    source: 'https://github.com/Necookie/KapitWatt_Monorepo',
+    demo: null,
+  },
+  {
+    repo: null,
     slug: 'workwise-ph',
     title: 'WorkWise PH',
     category: 'AI / ML',

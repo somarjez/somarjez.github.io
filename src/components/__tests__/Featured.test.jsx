@@ -39,13 +39,14 @@ describe('Featured ProjectDetail buttons', () => {
     expect(screen.getByRole('img', { name: /osca-agesense full screenshot/i })).toHaveAttribute('src', '/project-images/osca-agesense.png')
   })
 
-  it('keeps the featured explorer in the requested ten-project order', () => {
-    expect(featured).toHaveLength(10)
+  it('keeps the featured explorer in the requested project order', () => {
+    expect(featured).toHaveLength(11)
     expect(featured.map((project) => project.slug)).toEqual([
       'osca-agesense',
       'agriwise',
       'cospheria',
       'sbcc-system',
+      'kapitwatt',
       'workwise-ph',
       'educational-rms',
       'findify-mobile',
@@ -77,6 +78,25 @@ describe('Featured ProjectDetail buttons', () => {
   it('labels WorkWise PH as an AI / ML project', () => {
     expect(featured.find((item) => item.slug === 'workwise-ph'))
       .toMatchObject({ category: 'AI / ML' })
+  })
+
+  it('presents KapitWatt as a demand-response platform with three screenshots', () => {
+    const kapitwatt = featured.find((item) => item.slug === 'kapitwatt')
+
+    expect(kapitwatt).toMatchObject({
+      title: 'KapitWatt',
+      category: 'Web',
+      images: [
+        '/project-images/kapitwatt-admin.png',
+        '/project-images/kapitwatt-mobile.png',
+        '/project-images/kapitwatt-mobile2.png',
+      ],
+      tech: ['TypeScript', 'React Native', 'Hono', 'Neon Postgres'],
+      source: 'https://github.com/Necookie/KapitWatt_Monorepo',
+      demo: null,
+    })
+    expect(kapitwatt.description).toMatch(/residential demand-response platform/)
+    expect(kapitwatt.description).toMatch(/operator dashboard/)
   })
 
   it('uses the local project-image directory for every configured screenshot', () => {
